@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>httpd-pool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>httpd-pool</h1>
+    <p>Un servidor HTTP/1.1 escrito en C11 con un <em>thread pool</em>.
+       Esta página la sirve el manejador de archivos estáticos.</p>
+
+    <h2>Endpoints</h2>
+    <ul>
+      <li><a href="/hello">/hello</a> — texto mínimo (para medir req/s)</li>
+      <li><a href="/health">/health</a> — <code>{"status":"ok"}</code></li>
+      <li><a href="/stats">/stats</a> — contadores del servidor en JSON</li>
+      <li><a href="/sleep?ms=200">/sleep?ms=200</a> — trabajo de E/S simulado</li>
+      <li><a href="/cpu?n=1000000">/cpu?n=1000000</a> — trabajo de CPU</li>
+      <li><code>POST /echo</code> — devuelve el cuerpo recibido</li>
+    </ul>
+
+    <h2>Prueba</h2>
+    <pre>curl -i http://localhost:8080/hello
+curl -d 'hola' -H 'Content-Type: text/plain' http://localhost:8080/echo
+./bin/bench -c 32 -d 5 -P /hello</pre>
+  </main>
+</body>
+</html>
